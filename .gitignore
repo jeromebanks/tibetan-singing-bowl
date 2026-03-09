@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+*.pyc
+__pycache__/
+
+# Generated audio output
+*.wav
+
+# OS / editor
+.DS_Store
+*~
+.idea/
+.vscode/
