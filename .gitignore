@@ -14,3 +14,12 @@ __pycache__/
 *~
 .idea/
 .vscode/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+# Serena tool state
+.serena/
