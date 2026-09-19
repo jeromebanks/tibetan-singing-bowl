@@ -91,11 +91,12 @@ The notebook keeps its own copy of these functions so it still runs standalone;
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt      # = pip install -e ".[notebook]"
 jupyter lab singing_bowl.ipynb
 ```
 
-(`pip install -e ".[notebook,dev]"` installs the notebook and test extras instead.)
+Dependency lists are canonical in `pyproject.toml`; `requirements.txt` just points at
+the `notebook` extra. Add `dev` (`pip install -e ".[notebook,dev]"`) to also get pytest.
 
 Then: **Kernel → Restart Kernel and Run All Cells**, adjust the sliders, and click **Strike Bowl**.
 

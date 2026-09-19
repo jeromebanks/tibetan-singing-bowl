@@ -33,12 +33,23 @@ def notebook_ns():
 
 PARAMS = (12, 3.0, 10.0, "Bell Bronze (78/22)", 0.8)
 
+# Geometries that pin both ends of the 15-16000 Hz audible band:
+#  - (12, 3.0) bronze:  top mode at 15596 Hz, just under the ceiling
+#  - (400, 1.0) iron:   sole mode at 15.1 Hz, just above the floor
+# Moving either band edge on one side only changes a mode count here.
+BAND_PROBES = [
+    (12, 3.0, "Bell Bronze (78/22)"),
+    (400, 1.0, "Cast Iron"),
+    (100, 1.0, "Cast Iron"),
+]
 
-def test_frequencies_match_notebook(notebook_ns):
+
+@pytest.mark.parametrize("R_cm,a_mm,material", BAND_PROBES)
+def test_frequencies_match_notebook(notebook_ns, R_cm, a_mm, material):
     from tibetan_bowl import compute_frequencies
 
-    nb_modes = notebook_ns["compute_frequencies"](12, 3.0, PARAMS[3])
-    pkg_modes = compute_frequencies(12, 3.0, PARAMS[3])
+    nb_modes = notebook_ns["compute_frequencies"](R_cm, a_mm, material)
+    pkg_modes = compute_frequencies(R_cm, a_mm, material)
     assert len(nb_modes) == len(pkg_modes)
     for a, b in zip(nb_modes, pkg_modes):
         assert (a["m"], a["n"], a["lam"]) == (b["m"], b["n"], b["lam"])

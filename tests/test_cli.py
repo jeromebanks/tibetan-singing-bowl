@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 import wave
 
 import pytest
@@ -63,3 +65,21 @@ def test_cli_list_materials(capsys):
     out = capsys.readouterr().out
     assert "Bell Bronze (78/22)" in out
     assert "bronze" in out
+
+
+def test_module_entry_point(tmp_path):
+    """`python -m tibetan_bowl` must work in a real subprocess, not just in-process."""
+    out = tmp_path / "sub.wav"
+    proc = subprocess.run(
+        [sys.executable, "-m", "tibetan_bowl", "-o", str(out), "-d", "1", "--json"],
+        capture_output=True, text=True,
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert json.loads(proc.stdout)["bytes"] == out.stat().st_size
+
+    bad = subprocess.run(
+        [sys.executable, "-m", "tibetan_bowl", "-m", "bogus", "-o", str(tmp_path / "x.wav")],
+        capture_output=True, text=True,
+    )
+    assert bad.returncode == 1
+    assert "Unknown material" in bad.stderr
