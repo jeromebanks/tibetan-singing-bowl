@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tibetan-bowl"
+version = "0.1.0"
+description = "Physically-modelled Tibetan singing bowl synthesizer (CLI + library)"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Jerome Banks" }]
+keywords = ["audio", "synthesis", "physical-modelling", "singing-bowl", "acoustics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis",
+    "Intended Audience :: Science/Research",
+]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+notebook = ["scipy>=1.10", "matplotlib>=3.7", "ipywidgets>=8.0", "jupyterlab>=4.0", "notebook>=7.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+tibetan-bowl = "tibetan_bowl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
